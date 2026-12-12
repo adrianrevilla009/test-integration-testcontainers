@@ -4,6 +4,9 @@ Awaitility tests against a simulated slow order processor, with no container inv
 ## Goal
 Show how to assert on eventually-consistent behaviour, such as a queue consumer, without fixed sleeps. A single-thread executor stands in for the consumer.
 
+## Requirements
+Java 21, Maven 3.8+ and, unless noted, a running Docker daemon. Awaitility 4.2.2, JUnit 5.11.3, Java 21. No Testcontainers dependency.
+
 ## Run it
 ```
 cd awaitility-async
@@ -24,3 +27,5 @@ Expected: `AsyncOrderProcessingTest` runs 3 tests with 0 failures (about 1.3 s h
 ## When not to use it
 - When you can call the code synchronously or inject a latch or callback, that is more deterministic.
 - For asserting that something never happens; a timeout alone does not prove that.
+
+Back to the [repository overview](../README.md).

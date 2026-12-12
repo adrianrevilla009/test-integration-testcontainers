@@ -4,6 +4,9 @@ Testcontainers tests for an order cache using the Jedis client against a real Re
 ## Goal
 Show that a service without a dedicated Testcontainers module can still be tested with `GenericContainer` and a mapped port. The tests cover cache behaviour a mock would not reproduce.
 
+## Requirements
+Java 21, Maven 3.8+ and, unless noted, a running Docker daemon. Image `redis:7.4.1-alpine` via `GenericContainer`, Testcontainers 1.20.4, Jedis 5.2.0, JUnit 5.11.3, Java 21.
+
 ## Run it
 ```
 cd redis
@@ -25,3 +28,5 @@ Expected: `OrderCacheRedisTest` runs 3 tests with 0 failures (about 7 s here). D
 ## When not to use it
 - If the cache is behind an interface you can fake, a map-backed fake is enough for unit tests.
 - For testing Redis Cluster or Sentinel failover.
+
+Back to the [repository overview](../README.md).

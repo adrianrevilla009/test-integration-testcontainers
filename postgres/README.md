@@ -4,6 +4,9 @@ JUnit 5 tests that run plain JDBC against a real PostgreSQL 16.4 container start
 ## Goal
 Show the smallest useful Testcontainers setup: one throwaway Postgres per test class, with the schema reset before each test. The point is to test against real Postgres behaviour instead of an in-memory imitation.
 
+## Requirements
+Java 21, Maven 3.8+ and, unless noted, a running Docker daemon. Image `postgres:16.4-alpine`, Testcontainers 1.20.4 (`postgresql` module), PostgreSQL JDBC driver 42.7.4, JUnit 5.11.3, Java 21.
+
 ## Run it
 ```
 cd postgres
@@ -25,3 +28,5 @@ Expected: `OrdersPostgresTest` runs 3 tests with 0 failures (about 11 s here, mo
 ## When not to use it
 - For pure unit tests of logic that never touches SQL, a container is wasted time.
 - On CI runners without Docker access.
+
+Back to the [repository overview](../README.md).

@@ -4,6 +4,9 @@ Two test classes that stub an HTTP dependency, one with an in-process WireMock s
 ## Goal
 Show how to test a client against a dependency that is slow or failing. Both tools run the same three scenarios so you can compare them.
 
+## Requirements
+Java 21, Maven 3.8+ and, unless noted, a running Docker daemon. `wiremock-standalone` 3.9.2, `mockserver-client-java` 5.15.0, Testcontainers 1.20.4 (`mockserver` module), JUnit 5.11.3, Java 21.
+
 ## Run it
 ```
 cd wiremock-mockserver-stubs
@@ -25,3 +28,5 @@ Expected: `WireMockStubsTest` and `MockServerStubsTest` run 3 tests each, 6 in t
 ## When not to use it
 - When the real dependency offers a sandbox you can call safely.
 - For contract testing between teams; stubs written by the consumer can drift from the provider.
+
+Back to the [repository overview](../README.md).

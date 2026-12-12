@@ -4,6 +4,9 @@ Testcontainers tests that run S3 and SQS calls with the AWS SDK v2 against a Loc
 ## Goal
 Show how to test AWS-facing code without a real account or any cost. The example stores an order invoice in S3 and sends an order event through SQS.
 
+## Requirements
+Java 21, Maven 3.8+ and, unless noted, a running Docker daemon. Image `localstack/localstack:3.8.1`, Testcontainers 1.20.4 (`localstack` module), AWS SDK v2 `s3` and `sqs` 2.29.9, JUnit 5.11.3, Java 21.
+
 ## Run it
 ```
 cd localstack
@@ -24,3 +27,5 @@ Expected: `OrdersAwsTest` runs 2 tests with 0 failures (about 23 s here, mostly 
 ## When not to use it
 - To verify real IAM permissions or cross-account behaviour; that needs a real environment.
 - For code that already hides AWS behind an interface you can fake.
+
+Back to the [repository overview](../README.md).

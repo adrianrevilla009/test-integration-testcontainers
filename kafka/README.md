@@ -4,6 +4,9 @@ One Testcontainers test that starts a Kafka broker, produces three order events 
 ## Goal
 Show how to test a Kafka producer and consumer against a real broker. The example checks that events sent with the same key arrive in order.
 
+## Requirements
+Java 21, Maven 3.8+ and, unless noted, a running Docker daemon. Image `confluentinc/cp-kafka:7.6.1`, Testcontainers 1.20.4 (`kafka` module), `kafka-clients` 3.8.1, JUnit 5.11.3, Java 21.
+
 ## Run it
 ```
 cd kafka
@@ -24,3 +27,5 @@ Expected: `OrderEventsKafkaTest` runs 1 test with 0 failures (about 23 s here, m
 ## When not to use it
 - For checking serializer or business logic alone, a mock producer is much faster.
 - To test cluster behaviour such as multi-broker failover; this is a single broker.
+
+Back to the [repository overview](../README.md).
